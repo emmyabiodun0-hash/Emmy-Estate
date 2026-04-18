@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mercer & Stone — Luxury Real Estate</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:     #1a1612;
+      --sand:    #f5f0e8;
+      --warm:    #e8dfd0;
+      --gold:    #b89a6a;
+      --gold-lt: #d4b98a;
+      --muted:   #8a7f74;
+      --white:   #fdfaf5;
+      --shadow:  rgba(26,22,18,.12);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--white);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 5vw;
+      background: transparent;
+      transition: background .4s, backdrop-filter .4s;
+    }
+    nav.scrolled {
+      background: rgba(253,250,245,.95);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 1px 0 var(--warm);
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.2rem, 3vw, 1.5rem);
+      font-weight: 600;
+      letter-spacing: .06em;
+      color: var(--white);
+      text-decoration: none;
+      transition: color .3s;
+      flex-shrink: 0;
+    }
+    nav.scrolled .nav-logo { color: var(--ink); }
+
+    .nav-links {
+      display: flex; gap: clamp(1rem, 2.5vw, 2.4rem); list-style: none;
+    }
+    .nav-links a {
+      font-size: .75rem;
+      font-weight: 500;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: rgba(253,250,245,.85);
+      text-decoration: none;
+      transition: color .3s;
+      white-space: nowrap;
+    }
+    nav.scrolled .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--gold); }
+
+    .nav-cta {
+      font-size: .72rem;
+      font-weight: 500;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: .5rem 1.2rem;
+      text-decoration: none;
+      transition: background .25s, color .25s;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .nav-cta:hover { background: var(--gold); color: var(--white); }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      background: none;
+      border: none;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px; height: 2px;
+      background: var(--white);
+      transition: background .3s, transform .3s, opacity .3s;
+    }
+    nav.scrolled .hamburger span { background: var(--ink); }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile nav drawer */
+    .mobile-menu {
+      display: none;
+      position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+      background: var(--ink);
+      z-index: 99;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.6rem, 6vw, 2.2rem);
+      font-weight: 300;
+      color: var(--white);
+      text-decoration: none;
+      letter-spacing: .08em;
+      transition: color .25s;
+    }
+    .mobile-menu a:hover { color: var(--gold-lt); }
+    .mobile-menu .mobile-cta {
+      font-family: 'Jost', sans-serif;
+      font-size: .8rem;
+      font-weight: 500;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: .7rem 2rem;
+      margin-top: 1rem;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      height: 100vh; min-height: 600px;
+      display: flex; align-items: flex-end;
+      padding: 0 5vw clamp(4rem, 8vh, 8vh);
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(160deg, rgba(26,22,18,.6) 0%, rgba(26,22,18,.15) 60%, rgba(26,22,18,.55) 100%),
+        url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1800&q=80') center/cover no-repeat;
+      transform-origin: center;
+      animation: heroZoom 16s ease-in-out infinite alternate;
+    }
+    @keyframes heroZoom {
+      from { transform: scale(1); }
+      to   { transform: scale(1.06); }
+    }
+    .hero-badge {
+      position: absolute; top: 18vh; right: 5vw;
+      width: clamp(80px, 10vw, 110px);
+      height: clamp(80px, 10vw, 110px);
+      border-radius: 50%;
+      border: 1px solid rgba(184,154,106,.6);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      animation: spin 28s linear infinite;
+    }
+    .hero-badge-inner {
+      position: absolute; inset: 0;
+      border-radius: 50%;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+    }
+    .hero-badge span {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+      font-weight: 300;
+      color: var(--gold-lt); line-height: 1;
+      animation: spinReverse 28s linear infinite;
+    }
+    .hero-badge small {
+      font-size: clamp(.5rem, 1vw, .58rem); letter-spacing: .18em;
+      text-transform: uppercase; color: rgba(212,185,138,.7);
+      animation: spinReverse 28s linear infinite;
+    }
+    .hero-badge svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    @keyframes spin        { to { transform: rotate(360deg); } }
+    @keyframes spinReverse { to { transform: rotate(-360deg); } }
+
+    .hero-content { position: relative; z-index: 1; max-width: 680px; width: 100%; }
+    .hero-tag {
+      display: inline-block;
+      font-size: clamp(.62rem, 1.5vw, .7rem); letter-spacing: .22em; text-transform: uppercase;
+      color: var(--gold-lt);
+      border-left: 2px solid var(--gold);
+      padding-left: .9rem; margin-bottom: 1.2rem;
+      animation: fadeUp .8s ease both;
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.4rem, 8vw, 6rem);
+      font-weight: 300; line-height: 1.05;
+      color: var(--white);
+      animation: fadeUp .9s .1s ease both;
+    }
+    .hero-title em { font-style: italic; color: var(--gold-lt); }
+    .hero-sub {
+      margin-top: 1.2rem;
+      font-size: clamp(.82rem, 2vw, .92rem); font-weight: 300; line-height: 1.8;
+      color: rgba(253,250,245,.75);
+      max-width: 440px;
+      animation: fadeUp .9s .2s ease both;
+    }
+    .hero-actions {
+      margin-top: 2rem;
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      animation: fadeUp .9s .3s ease both;
+    }
+    .btn-primary {
+      background: var(--gold);
+      color: var(--white);
+      font-size: clamp(.68rem, 1.5vw, .75rem); font-weight: 500; letter-spacing: .14em;
+      text-transform: uppercase; text-decoration: none;
+      padding: .85rem 1.8rem;
+      transition: background .25s, transform .2s;
+      display: inline-block;
+      text-align: center;
+    }
+    .btn-primary:hover { background: var(--gold-lt); transform: translateY(-2px); }
+    .btn-ghost {
+      border: 1px solid rgba(253,250,245,.5);
+      color: var(--white);
+      font-size: clamp(.68rem, 1.5vw, .75rem); font-weight: 500; letter-spacing: .14em;
+      text-transform: uppercase; text-decoration: none;
+      padding: .85rem 1.8rem;
+      transition: border-color .25s, background .25s;
+      display: inline-block;
+      text-align: center;
+    }
+    .btn-ghost:hover { border-color: var(--white); background: rgba(253,250,245,.08); }
+    .hero-scroll {
+      position: absolute; bottom: 2.5rem; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center;
+      gap: .5rem; z-index: 1;
+      animation: fadeUp 1s .6s ease both;
+    }
+    .hero-scroll span {
+      font-size: .62rem; letter-spacing: .2em; text-transform: uppercase;
+      color: rgba(253,250,245,.5);
+    }
+    .scroll-line {
+      width: 1px; height: 48px;
+      background: linear-gradient(to bottom, rgba(184,154,106,.8), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse {
+      0%,100% { opacity: .5; transform: scaleY(1); }
+      50%      { opacity: 1;  transform: scaleY(1.2); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── SEARCH ── */
+    .search-section {
+      background: var(--sand);
+      padding: 2.5rem 5vw;
+    }
+    .search-bar {
+      max-width: 900px; margin: 0 auto;
+      background: var(--white);
+      box-shadow: 0 4px 40px var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr auto;
+      overflow: hidden;
+    }
+    .search-field {
+      padding: 1.2rem 1.4rem;
+      border: none; border-right: 1px solid var(--warm);
+      outline: none;
+      font-family: 'Jost', sans-serif;
+      font-size: .85rem; color: var(--ink);
+      background: transparent;
+      width: 100%;
+    }
+    .search-field::placeholder { color: var(--muted); }
+    select.search-field {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238a7f74' fill='none' stroke-width='1.5'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      cursor: pointer;
+    }
+    .search-btn {
+      background: var(--gold); border: none; cursor: pointer;
+      padding: 1.2rem 1.8rem;
+      font-family: 'Jost', sans-serif;
+      font-size: .72rem; font-weight: 500; letter-spacing: .16em;
+      text-transform: uppercase; color: var(--white);
+      transition: background .25s;
+      display: flex; align-items: center; gap: .5rem;
+      white-space: nowrap;
+    }
+    .search-btn:hover { background: var(--gold-lt); }
+    .search-btn svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2; flex-shrink: 0; }
+
+    /* ── STATS ── */
+    .stats-bar {
+      background: var(--ink);
+      padding: clamp(2rem, 4vw, 2.8rem) 5vw;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+    }
+    .stat { text-align: center; }
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 300;
+      color: var(--gold-lt); line-height: 1;
+    }
+    .stat-label {
+      margin-top: .4rem;
+      font-size: clamp(.6rem, 1.2vw, .68rem); letter-spacing: .18em; text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: clamp(4rem, 8vw, 7rem) 5vw; }
+    .section-tag {
+      font-size: .68rem; letter-spacing: .22em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.8rem, 4vw, 3.4rem);
+      font-weight: 300; line-height: 1.15;
+      color: var(--ink);
+    }
+    .section-title em { font-style: italic; }
+
+    /* ── LISTINGS ── */
+    .listings { background: var(--white); }
+    .listings-header {
+      display: flex; align-items: flex-end;
+      justify-content: space-between; gap: 1.5rem;
+      margin-bottom: 3rem; flex-wrap: wrap;
+    }
+    .listings-link {
+      font-size: .72rem; letter-spacing: .16em; text-transform: uppercase;
+      color: var(--gold); text-decoration: none;
+      border-bottom: 1px solid var(--gold); padding-bottom: .2rem;
+      transition: color .25s;
+      white-space: nowrap;
+    }
+    .listings-link:hover { color: var(--gold-lt); }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+      gap: 1.8rem;
+    }
+    .card {
+      background: var(--white);
+      box-shadow: 0 2px 30px var(--shadow);
+      overflow: hidden;
+      transition: transform .3s, box-shadow .3s;
+    }
+    .card:hover { transform: translateY(-6px); box-shadow: 0 12px 50px rgba(26,22,18,.16); }
+    .card-img { position: relative; height: 240px; overflow: hidden; }
+    .card-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform .6s ease;
+    }
+    .card:hover .card-img img { transform: scale(1.07); }
+    .card-badge {
+      position: absolute; top: 1rem; left: 1rem;
+      background: var(--gold);
+      color: var(--white);
+      font-size: .62rem; font-weight: 500; letter-spacing: .16em;
+      text-transform: uppercase; padding: .35rem .85rem;
+    }
+    .card-body { padding: 1.5rem 1.3rem 1.7rem; }
+    .card-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.4rem, 3vw, 1.7rem); font-weight: 400; color: var(--ink);
+    }
+    .card-name { margin-top: .3rem; font-size: .95rem; font-weight: 400; color: var(--ink); }
+    .card-location {
+      margin-top: .25rem;
+      font-size: .77rem; color: var(--muted); letter-spacing: .04em;
+      display: flex; align-items: center; gap: .35rem;
+    }
+    .card-location::before {
+      content: '';
+      display: inline-block; width: 14px; height: 14px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a7f74' stroke-width='2'%3E%3Cpath d='M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z'/%3E%3Ccircle cx='12' cy='10' r='3'/%3E%3C/svg%3E") center/contain no-repeat;
+      flex-shrink: 0;
+    }
+    .card-divider { border: none; border-top: 1px solid var(--warm); margin: 1rem 0; }
+    .card-meta {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      font-size: .75rem; color: var(--muted); letter-spacing: .04em;
+    }
+    .card-meta span { display: flex; align-items: center; gap: .4rem; }
+
+    /* ── PROCESS ── */
+    .process { background: var(--sand); }
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: 2.5rem; margin-top: 3.5rem;
+    }
+    .process-step { position: relative; padding-left: 1rem; }
+    .step-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 6vw, 4rem); font-weight: 300; line-height: 1;
+      color: var(--warm);
+      position: absolute; top: -.6rem; left: -.4rem;
+      z-index: 0; pointer-events: none;
+    }
+    .step-content { position: relative; z-index: 1; padding-top: 1.4rem; }
+    .step-icon {
+      width: 44px; height: 44px; margin-bottom: 1rem;
+      border: 1px solid var(--gold);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .step-icon svg { width: 20px; height: 20px; stroke: var(--gold); fill: none; stroke-width: 1.5; }
+    .step-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.1rem, 2.5vw, 1.3rem); font-weight: 600; margin-bottom: .5rem;
+    }
+    .step-text { font-size: .85rem; line-height: 1.75; color: var(--muted); }
+
+    /* ── SHOWCASE ── */
+    .showcase {
+      padding: 0; display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 600px;
+    }
+    .showcase-img {
+      background: url('https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1200&q=80') center/cover;
+      min-height: 400px;
+    }
+    .showcase-body {
+      background: var(--ink);
+      padding: clamp(3rem, 6vw, 7rem) clamp(2rem, 5vw, 6vw);
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .showcase-tag {
+      font-size: .68rem; letter-spacing: .22em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1rem;
+    }
+    .showcase-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.8rem);
+      font-weight: 300; color: var(--white); line-height: 1.2;
+    }
+    .showcase-title em { font-style: italic; color: var(--gold-lt); }
+    .showcase-text {
+      margin-top: 1.2rem;
+      font-size: .88rem; line-height: 1.85;
+      color: rgba(253,250,245,.6);
+    }
+    .showcase-list {
+      list-style: none; margin-top: 1.8rem; display: flex; flex-direction: column; gap: .9rem;
+    }
+    .showcase-list li {
+      display: flex; align-items: center; gap: .9rem;
+      font-size: .82rem; color: rgba(253,250,245,.7);
+    }
+    .showcase-list li::before {
+      content: '';
+      display: inline-block; width: 24px; height: 1px;
+      background: var(--gold); flex-shrink: 0;
+    }
+    .showcase-cta { margin-top: 2.5rem; }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials { background: var(--white); }
+    .testimonials-header { margin-bottom: 3rem; }
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: 2rem;
+    }
+    .testi-card {
+      border: 1px solid var(--warm);
+      padding: 2rem 1.8rem;
+      position: relative;
+      transition: border-color .3s, box-shadow .3s;
+    }
+    .testi-card:hover {
+      border-color: var(--gold-lt);
+      box-shadow: 0 6px 30px var(--shadow);
+    }
+    .testi-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem; font-weight: 300; line-height: 1;
+      color: var(--gold); position: absolute; top: 1rem; right: 1.5rem;
+    }
+    .testi-text {
+      font-size: .88rem; line-height: 1.8; color: var(--muted);
+      font-style: italic; margin-bottom: 1.5rem;
+    }
+    .testi-author { display: flex; align-items: center; gap: .9rem; }
+    .testi-avatar {
+      width: 42px; height: 42px; border-radius: 50%;
+      object-fit: cover; border: 2px solid var(--warm); flex-shrink: 0;
+    }
+    .testi-name { font-size: .85rem; font-weight: 500; }
+    .testi-role { font-size: .72rem; color: var(--muted); }
+    .testi-stars { color: var(--gold); font-size: .75rem; margin-bottom: .8rem; }
+
+    /* ── CTA STRIP ── */
+    .cta-strip {
+      background: linear-gradient(135deg, #1a1612 0%, #2c261e 100%);
+      padding: clamp(4rem, 8vw, 6rem) 5vw;
+      text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .cta-strip::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23b89a6a' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .cta-strip-content { position: relative; z-index: 1; max-width: 640px; margin: 0 auto; }
+    .cta-strip-tag {
+      font-size: .68rem; letter-spacing: .22em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1rem;
+    }
+    .cta-strip-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.8rem, 5vw, 3rem);
+      font-weight: 300; color: var(--white); line-height: 1.2;
+    }
+    .cta-strip-title em { font-style: italic; color: var(--gold-lt); }
+    .cta-strip-sub {
+      margin: 1.2rem auto 2.2rem;
+      font-size: .88rem; line-height: 1.8; color: rgba(253,250,245,.55);
+      max-width: 480px;
+    }
+    .cta-strip-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink);
+      padding: clamp(3rem, 6vw, 5rem) 5vw 2.5rem;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.4fr repeat(3, 1fr);
+      gap: 2.5rem; margin-bottom: 3.5rem;
+    }
+    .footer-brand-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem; font-weight: 600; letter-spacing: .06em;
+      color: var(--white); margin-bottom: .8rem;
+    }
+    .footer-brand-text {
+      font-size: .82rem; line-height: 1.75;
+      color: rgba(253,250,245,.4); max-width: 260px;
+    }
+    .footer-social { display: flex; gap: .8rem; margin-top: 1.5rem; flex-wrap: wrap; }
+    .footer-social a {
+      width: 36px; height: 36px;
+      border: 1px solid rgba(184,154,106,.3);
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none;
+      transition: border-color .25s, background .25s;
+    }
+    .footer-social a:hover { border-color: var(--gold); background: rgba(184,154,106,.12); }
+    .footer-social svg { width: 16px; height: 16px; stroke: var(--muted); fill: none; stroke-width: 1.5; }
+    .footer-col-title {
+      font-size: .68rem; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1.3rem;
+    }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: .75rem; }
+    .footer-links a {
+      font-size: .82rem; color: rgba(253,250,245,.45); text-decoration: none;
+      transition: color .25s;
+    }
+    .footer-links a:hover { color: var(--white); }
+    .footer-bottom {
+      border-top: 1px solid rgba(253,250,245,.08);
+      padding-top: 2rem;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-copy { font-size: .75rem; color: rgba(253,250,245,.3); }
+    .footer-legal { display: flex; gap: 1.8rem; flex-wrap: wrap; }
+    .footer-legal a { font-size: .72rem; color: rgba(253,250,245,.3); text-decoration: none; }
+    .footer-legal a:hover { color: var(--muted); }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0; transform: translateY(32px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-delay-1 { transition-delay: .1s; }
+    .reveal-delay-2 { transition-delay: .2s; }
+    .reveal-delay-3 { transition-delay: .3s; }
+
+    /* ══════════════════════════════════
+       RESPONSIVE BREAKPOINTS
+    ══════════════════════════════════ */
+
+    /* Large tablets & small desktops (≤1100px) */
+    @media (max-width: 1100px) {
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    }
+
+    /* Tablets (≤900px) */
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .nav-cta   { display: none; }
+      .hamburger { display: flex; }
+
+      .search-bar {
+        grid-template-columns: 1fr 1fr;
+      }
+      .search-field:first-child {
+        grid-column: 1 / -1;
+        border-right: none;
+        border-bottom: 1px solid var(--warm);
+      }
+      .search-field:nth-child(2) { border-bottom: 1px solid var(--warm); }
+      .search-field:nth-child(3) { border-right: none; }
+      .search-btn { grid-column: 1 / -1; justify-content: center; }
+
+      .stats-bar { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+
+      .showcase { grid-template-columns: 1fr; }
+      .showcase-img { min-height: 320px; }
+    }
+
+    /* Phablets (≤680px) */
+    @media (max-width: 680px) {
+      .hero-badge { display: none; }
+      .hero-actions { flex-direction: column; align-items: flex-start; }
+      .btn-primary, .btn-ghost { width: 100%; max-width: 300px; }
+
+      .listings-header { flex-direction: column; align-items: flex-start; gap: .8rem; }
+
+      .process-grid { grid-template-columns: 1fr; gap: 2rem; }
+
+      .cta-strip-actions { flex-direction: column; align-items: center; }
+      .cta-strip-actions .btn-primary,
+      .cta-strip-actions .btn-ghost { width: 100%; max-width: 300px; }
+
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 1.8rem; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; gap: .8rem; }
+    }
+
+    /* Small phones (≤480px) */
+    @media (max-width: 480px) {
+      .hero { padding-bottom: clamp(5rem, 10vh, 7rem); }
+      .hero-title { font-size: clamp(2rem, 11vw, 3rem); }
+
+      .search-bar { grid-template-columns: 1fr; }
+      .search-field { border-right: none; border-bottom: 1px solid var(--warm); }
+      .search-field:first-child { grid-column: unset; }
+      .search-btn { grid-column: unset; }
+
+      .stats-bar { grid-template-columns: repeat(2, 1fr); padding: 2rem 4vw; }
+
+      .cards { grid-template-columns: 1fr; }
+      .card-img { height: 220px; }
+
+      .testi-grid { grid-template-columns: 1fr; }
+
+      .footer-top { grid-template-columns: 1fr; }
+      .footer-brand-text { max-width: 100%; }
+
+      .hero-scroll { display: none; }
+
+      .showcase-body { padding: 2.5rem 5vw; }
+    }
+
+    /* Very small phones (≤360px) */
+    @media (max-width: 360px) {
+      nav { padding: 1rem 4vw; }
+      .nav-logo { font-size: 1.1rem; }
+      .stats-bar { grid-template-columns: 1fr 1fr; gap: 1rem; }
+      .stat-num { font-size: 1.6rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAV ── -->
+  <nav id="nav">
+    <a href="#" class="nav-logo">Mercer &amp; Stone</a>
+    <ul class="nav-links">
+      <li><a href="#listings">Properties</a></li>
+      <li><a href="#process">Our Process</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#testimonials">Clients</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Book Consultation</a>
+    <button class="hamburger" id="hamburger" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#listings"     onclick="closeMenu()">Properties</a>
+    <a href="#process"      onclick="closeMenu()">Our Process</a>
+    <a href="#about"        onclick="closeMenu()">About</a>
+    <a href="#testimonials" onclick="closeMenu()">Clients</a>
+    <a href="#contact" class="mobile-cta" onclick="closeMenu()">Book Consultation</a>
+  </div>
+
+  <!-- ── HERO ── -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+
+    <div class="hero-badge">
+      <svg viewBox="0 0 110 110">
+        <defs>
+          <path id="circle-text" d="M 55,55 m -42,0 a 42,42 0 1,1 84,0 a 42,42 0 1,1 -84,0"/>
+        </defs>
+        <text font-size="9.5" fill="rgba(212,185,138,0.7)" font-family="Jost,sans-serif" letter-spacing="4">
+          <textPath href="#circle-text">LUXURY · REAL ESTATE · SINCE 1998 · EST · </textPath>
+        </text>
+      </svg>
+      <div class="hero-badge-inner">
+        <span>25+</span>
+        <small>Years</small>
+      </div>
+    </div>
+
+    <div class="hero-content">
+      <p class="hero-tag">Premier Properties Worldwide</p>
+      <h1 class="hero-title">Where <em>Luxury</em><br>Meets Legacy</h1>
+      <p class="hero-sub">Curating extraordinary residences for discerning clients. From penthouse suites to private estates, we open the doors to the world's finest homes.</p>
+      <div class="hero-actions">
+        <a href="#listings" class="btn-primary">Explore Properties</a>
+        <a href="#contact"  class="btn-ghost">Speak to an Advisor</a>
+      </div>
+    </div>
+
+    <div class="hero-scroll">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ── SEARCH ── -->
+  <div class="search-section">
+    <div class="search-bar">
+      <input class="search-field" type="text" placeholder="Location, city, or ZIP…" />
+      <select class="search-field">
+        <option value="">Property Type</option>
+        <option>Villa</option>
+        <option>Penthouse</option>
+        <option>Estate</option>
+        <option>Townhouse</option>
+        <option>Waterfront</option>
+      </select>
+      <select class="search-field">
+        <option value="">Price Range</option>
+        <option>$1M – $2M</option>
+        <option>$2M – $5M</option>
+        <option>$5M – $10M</option>
+        <option>$10M+</option>
+      </select>
+      <button class="search-btn">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        Search
+      </button>
+    </div>
+  </div>
+
+  <!-- ── STATS ── -->
+  <div class="stats-bar">
+    <div class="stat reveal">
+      <div class="stat-num">$4.2B+</div>
+      <div class="stat-label">Total Sales Volume</div>
+    </div>
+    <div class="stat reveal reveal-delay-1">
+      <div class="stat-num">1,400+</div>
+      <div class="stat-label">Properties Sold</div>
+    </div>
+    <div class="stat reveal reveal-delay-2">
+      <div class="stat-num">98%</div>
+      <div class="stat-label">Client Satisfaction</div>
+    </div>
+    <div class="stat reveal reveal-delay-3">
+      <div class="stat-num">32</div>
+      <div class="stat-label">Global Markets</div>
+    </div>
+  </div>
+
+  <!-- ── LISTINGS ── -->
+  <section class="listings" id="listings">
+    <div class="listings-header reveal">
+      <div>
+        <p class="section-tag">Featured Properties</p>
+        <h2 class="section-title">Handpicked <em>Residences</em></h2>
+      </div>
+      <a href="#" class="listings-link">View All Properties →</a>
+    </div>
+    <div class="cards">
+      <div class="card reveal">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=800&q=80" alt="Oceanfront Modern Villa" loading="lazy"/>
+          <span class="card-badge">New Listing</span>
+        </div>
+        <div class="card-body">
+          <div class="card-price">$4,750,000</div>
+          <div class="card-name">Oceanfront Modern Villa</div>
+          <div class="card-location">Malibu, California</div>
+          <hr class="card-divider"/>
+          <div class="card-meta">
+            <span>🛏 5 Beds</span>
+            <span>🛁 4 Baths</span>
+            <span>⬛ 5,200 sqft</span>
+          </div>
+        </div>
+      </div>
+      <div class="card reveal reveal-delay-1">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&q=80" alt="Glass Pavilion Estate" loading="lazy"/>
+          <span class="card-badge">Exclusive</span>
+        </div>
+        <div class="card-body">
+          <div class="card-price">$7,200,000</div>
+          <div class="card-name">Glass Pavilion Estate</div>
+          <div class="card-location">Beverly Hills, California</div>
+          <hr class="card-divider"/>
+          <div class="card-meta">
+            <span>🛏 6 Beds</span>
+            <span>🛁 7 Baths</span>
+            <span>⬛ 8,900 sqft</span>
+          </div>
+        </div>
+      </div>
+      <div class="card reveal reveal-delay-2">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=800&q=80" alt="Sky Terrace Penthouse" loading="lazy"/>
+          <span class="card-badge">Price Reduced</span>
+        </div>
+        <div class="card-body">
+          <div class="card-price">$3,100,000</div>
+          <div class="card-name">Sky Terrace Penthouse</div>
+          <div class="card-location">Manhattan, New York</div>
+          <hr class="card-divider"/>
+          <div class="card-meta">
+            <span>🛏 3 Beds</span>
+            <span>🛁 3 Baths</span>
+            <span>⬛ 3,400 sqft</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PROCESS ── -->
+  <section class="process" id="process">
+    <div class="reveal">
+      <p class="section-tag">How We Work</p>
+      <h2 class="section-title">A Seamless <em>Journey</em><br>From Search to Keys</h2>
+    </div>
+    <div class="process-grid">
+      <div class="process-step reveal reveal-delay-1">
+        <div class="step-num">01</div>
+        <div class="step-content">
+          <div class="step-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          </div>
+          <div class="step-title">Discovery Session</div>
+          <p class="step-text">We begin with a confidential consultation to understand your lifestyle, aspirations, and investment goals in full.</p>
+        </div>
+      </div>
+      <div class="process-step reveal reveal-delay-2">
+        <div class="step-num">02</div>
+        <div class="step-content">
+          <div class="step-icon">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          </div>
+          <div class="step-title">Curated Search</div>
+          <p class="step-text">Our advisors handpick properties from our exclusive global portfolio and off-market inventory tailored to your criteria.</p>
+        </div>
+      </div>
+      <div class="process-step reveal reveal-delay-3">
+        <div class="step-num">03</div>
+        <div class="step-content">
+          <div class="step-icon">
+            <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <div class="step-title">Private Viewings</div>
+          <p class="step-text">Experience each property on your schedule with white-glove guided tours and full technical property briefings.</p>
+        </div>
+      </div>
+      <div class="process-step reveal reveal-delay-1">
+        <div class="step-num">04</div>
+        <div class="step-content">
+          <div class="step-icon">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="step-title">Close &amp; Settle</div>
+          <p class="step-text">Our legal and financial concierge team manages every detail so your transaction is smooth, secure, and stress-free.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SHOWCASE ── -->
+  <div class="showcase" id="about">
+    <div class="showcase-img"></div>
+    <div class="showcase-body">
+      <p class="showcase-tag reveal">Our Distinction</p>
+      <h2 class="showcase-title reveal">More Than a Transaction —<br>A <em>Trusted Partnership</em></h2>
+      <p class="showcase-text reveal">For over two decades, Mercer &amp; Stone has been the advisor of choice for high-net-worth buyers and sellers who demand discretion, expertise, and results.</p>
+      <ul class="showcase-list reveal">
+        <li>Access to exclusive off-market listings</li>
+        <li>Dedicated advisor for every client</li>
+        <li>In-house legal and financial guidance</li>
+        <li>Global network across 32 markets</li>
+        <li>Post-sale concierge and property management</li>
+      </ul>
+      <div class="showcase-cta reveal">
+        <a href="#contact" class="btn-primary">Meet Our Team</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TESTIMONIALS ── -->
+  <section class="testimonials" id="testimonials">
+    <div class="testimonials-header reveal">
+      <p class="section-tag">Client Stories</p>
+      <h2 class="section-title">What Our <em>Clients</em> Say</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="testi-quote">"</div>
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">From first call to closing, the Mercer &amp; Stone team was impeccable. They found our Malibu estate off-market in under three weeks. Truly extraordinary service.</p>
+        <div class="testi-author">
+          <img class="testi-avatar" src="https://i.pravatar.cc/80?img=47" alt="Victoria Ashford"/>
+          <div>
+            <div class="testi-name">Victoria Ashford</div>
+            <div class="testi-role">Tech Executive, San Francisco</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal reveal-delay-1">
+        <div class="testi-quote">"</div>
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">We had a very specific vision and limited time. Their curated shortlist of four properties was perfect — we made an offer on day two. Exceptional judgement.</p>
+        <div class="testi-author">
+          <img class="testi-avatar" src="https://i.pravatar.cc/80?img=12" alt="James Monroe"/>
+          <div>
+            <div class="testi-name">James &amp; Elara Monroe</div>
+            <div class="testi-role">Private Investors, New York</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal reveal-delay-2">
+        <div class="testi-quote">"</div>
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">Selling our penthouse in a challenging market — Mercer &amp; Stone achieved 14% above our target price. Their negotiation expertise is in a class of its own.</p>
+        <div class="testi-author">
+          <img class="testi-avatar" src="https://i.pravatar.cc/80?img=32" alt="Daniel Osei"/>
+          <div>
+            <div class="testi-name">Daniel Osei</div>
+            <div class="testi-role">Film Producer, Los Angeles</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA STRIP ── -->
+  <section class="cta-strip" id="contact">
+    <div class="cta-strip-content">
+      <p class="cta-strip-tag reveal">Ready to Begin?</p>
+      <h2 class="cta-strip-title reveal">Your Dream Property<br>Awaits <em>Discovery</em></h2>
+      <p class="cta-strip-sub reveal">Schedule a private consultation with one of our senior advisors and take the first step toward your next extraordinary home.</p>
+      <div class="cta-strip-actions reveal">
+        <a href="tel:+18005550198" class="btn-primary">Call +1 (800) 555-0198</a>
+        <a href="mailto:hello@mercerstone.com" class="btn-ghost">Email Us</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand-name">Mercer &amp; Stone</div>
+        <p class="footer-brand-text">The world's premier luxury real estate advisory. Offices in New York, Los Angeles, London, and Dubai.</p>
+        <div class="footer-social">
+          <a href="#" title="Instagram">
+            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="#" title="LinkedIn">
+            <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+          <a href="#" title="Twitter / X">
+            <svg viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Properties</div>
+        <ul class="footer-links">
+          <li><a href="#">Luxury Villas</a></li>
+          <li><a href="#">Penthouses</a></li>
+          <li><a href="#">Waterfront Estates</a></li>
+          <li><a href="#">Historic Mansions</a></li>
+          <li><a href="#">New Developments</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Services</div>
+        <ul class="footer-links">
+          <li><a href="#">Buy a Property</a></li>
+          <li><a href="#">Sell Your Home</a></li>
+          <li><a href="#">Investment Advisory</a></li>
+          <li><a href="#">Property Management</a></li>
+          <li><a href="#">Concierge Services</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Company</div>
+        <ul class="footer-links">
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Our Advisors</a></li>
+          <li><a href="#">Press &amp; Media</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 Mercer &amp; Stone Real Estate. All rights reserved.</p>
+      <div class="footer-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+        <a href="#">Accessibility</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    revealEls.forEach(el => observer.observe(el));
+
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      mobileMenu.classList.toggle('open');
+      document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+    });
+    function closeMenu() {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+  </script>
+</body>
+</html>
